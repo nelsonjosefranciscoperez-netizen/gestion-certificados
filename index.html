@@ -387,15 +387,16 @@ footer {
         </button>
 
         <button type="button" class="secondary" id="printBtn">
-          IMPRIMIR / GUARDAR PDF
-        </button>
+  GENERAR Y GUARDAR EN DRIVE
+</button>
 
         <p class="note">
-          El PDF se podrá guardar desde la opción
-          "Guardar como PDF" del navegador.
-          La conexión automática con Google Drive
-          la incorporaremos en una próxima etapa.
-        </p>
+  Al generar el certificado, se creará un PDF
+  y se guardará automáticamente en Google Drive
+  dentro de la carpeta CERTIFICADOS ROSDRIVE.
+</p>
+
+<div id="resultMessage" class="note" aria-live="polite"></div>
 
       </form>
     </section>
@@ -483,13 +484,20 @@ footer {
 </footer>
 
 <script>
+
 const $ = id => document.getElementById(id);
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpCOCdD248KG_dpgoNrE9hyJOKs4T5eEafk3ZaFyc6tAUFEbeqf5Vb18S5g1SbXgTD/exec";
 
 function formatDate(value) {
   if (!value) return "FECHA";
 
   const parts = value.split("-");
   return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function formatCategory(value) {
+  return value.replace(/\bA\s*(21|22|3)\b/gi, "A $1");
 }
 
 function updateCertificate() {
@@ -505,7 +513,7 @@ function updateCertificate() {
     dni ? dni.replace(/\B(?=(\d{3})+(?!\d))/g, ".") : "DNI";
 
   document.querySelector(".student-category").textContent =
-    categoria || "CATEGORÍA";
+    categoria ? formatCategory(categoria) : "CATEGORÍA";
 
   document.querySelector(".student-date").textContent =
     formatDate(fecha);
@@ -516,14 +524,109 @@ $("previewBtn").addEventListener("click", updateCertificate);
 $("certificateForm").addEventListener("input", updateCertificate);
 $("certificateForm").addEventListener("change", updateCertificate);
 
-$("printBtn").addEventListener("click", () => {
+function showMessage(message, isError = false) {
+  const result = $("resultMessage");
+
+  result.textContent = message;
+  result.style.color = isError ? "#c62828" : "#26733b";
+}
+
+function generateCertificate() {
   const form = $("certificateForm");
 
   if (!form.reportValidity()) return;
 
+  const nombre = $("nombre").value.trim();
+  const dni = $("dni").value.replace(/\D/g, "");
+  const categoria = formatCategory($("categoria").value);
+  const fecha = $("fecha").value;
+
+  if (dni.length < 7 || dni.length > 8) {
+    showMessage("Revisá el DNI ingresado.", true);
+    return;
+  }
+
   updateCertificate();
-  window.print();
-});
+
+  const button = $("printBtn");
+
+  button.disabled = true;
+  button.textContent = "GENERANDO CERTIFICADO...";
+  showMessage("Estamos generando el PDF y guardándolo en Drive...");
+
+  const params = new URLSearchParams({
+    action: "generate",
+    nombre,
+    dni,
+    categoria,
+    fecha,
+    callback: "rosdriveCertificateCallback"
+  });
+
+  let script;
+
+  const cleanup = () => {
+    if (script) script.remove();
+    delete window.rosdriveCertificateCallback;
+    button.disabled = false;
+    button.textContent = "GENERAR Y GUARDAR EN DRIVE";
+  };
+
+  const timeout = setTimeout(() => {
+    cleanup();
+    showMessage(
+      "La solicitud tardó demasiado. Revisá tu conexión e intentá nuevamente.",
+      true
+    );
+  }, 45000);
+
+  window.rosdriveCertificateCallback = function(response) {
+    clearTimeout(timeout);
+    cleanup();
+
+    if (!response || !response.success) {
+      showMessage(
+        response?.message || "No se pudo generar el certificado.",
+        true
+      );
+      return;
+    }
+
+    showMessage("¡Certificado generado y guardado correctamente!");
+
+    const result = $("resultMessage");
+    const link = document.createElement("a");
+
+    link.href = response.fileUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "ABRIR CERTIFICADO PDF";
+    link.style.display = "block";
+    link.style.marginTop = "10px";
+    link.style.fontWeight = "bold";
+    link.style.color = "#26733b";
+
+    result.appendChild(document.createElement("br"));
+    result.appendChild(link);
+  };
+
+  script = document.createElement("script");
+  script.src = SCRIPT_URL + "?" + params.toString();
+
+  script.onerror = function() {
+    clearTimeout(timeout);
+    cleanup();
+    showMessage(
+      "No se pudo conectar con Google Apps Script. Intentá nuevamente.",
+      true
+    );
+  };
+
+  document.body.appendChild(script);
+}
+
+$("printBtn").addEventListener("click", generateCertificate);
+
 
 </script>
 
