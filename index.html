@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSDRIVE | Certificados</title>
+
+<style>
+:root {
+  --yellow: #e5b52b;
+  --black: #151515;
+  --gray: #777;
+  --bg: #f3f4f6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--black);
+}
+
+header {
+  background: var(--black);
+  color: white;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 4px solid var(--yellow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+.brand small {
+  color: var(--yellow);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 1250px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+h2 { margin-bottom: 5px; }
+
+.intro {
+  color: var(--gray);
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.panel {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 3px 15px #0000000c;
+}
+
+.panel h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.field { margin-bottom: 16px; }
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+  color: #222;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--yellow);
+  border-color: var(--yellow);
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 7px;
+  background: var(--yellow);
+  color: #151515;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+button:hover { background: #d3a51f; }
+
+.secondary {
+  background: #222;
+  color: white;
+}
+
+.secondary:hover { background: #444; }
+
+.note {
+  font-size: 12px;
+  color: var(--gray);
+  line-height: 1.5;
+  margin-top: 15px;
+}
+
+.preview-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.preview-title h3 { margin: 0; }
+
+.preview-title span {
+  font-size: 11px;
+  color: #777;
+}
+
+.certificate-wrap {
+  background: #e8e8e8;
+  padding: 15px;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+/* CERTIFICADO A4 HORIZONTAL */
+
+.certificate {
+  width: 297mm;
+  height: 210mm;
+  min-width: 297mm;
+  background: white;
+  color: #111;
+  margin: auto;
+  padding: 16mm 17mm 12mm;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.cert-header {
+  height: 36mm;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: start;
+}
+
+.muni-logo {
+  width: 35mm;
+  height: 25mm;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.rosdrive-logo {
+  width: 39mm;
+  height: 26mm;
+  object-fit: contain;
+  justify-self: end;
+}
+
+.cert-heading {
+  text-align: center;
+  padding-top: 1mm;
+}
+
+.cert-heading h2 {
+  font-size: 17pt;
+  margin: 0 0 2mm;
+  font-weight: bold;
+}
+
+.cert-heading p {
+  font-size: 13pt;
+  margin: 0;
+}
+
+.cert-body {
+  margin-top: 3mm;
+  font-size: 13pt;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.cert-body strong { font-weight: bold; }
+
+.student-name, .student-dni, .student-category,
+.student-date {
+  font-weight: bold;
+}
+
+.signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20mm;
+  margin: 5mm 8mm 0;
+  min-height: 48mm;
+}
+
+.signature {
+  text-align: center;
+  font-size: 12pt;
+}
+
+.signature img {
+  width: 48mm;
+  height: 24mm;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto -1mm;
+}
+
+.signature-line {
+  border-top: 1px solid #888;
+  width: 52mm;
+  margin: 0 auto 2mm;
+}
+
+.signature strong {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 1mm;
+}
+
+.signature p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.cert-footer {
+  margin-top: auto;
+  font-size: 11.5pt;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.cert-footer strong { font-weight: bold; }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+  font-size: 12px;
+}
+
+/* IMPRESIÓN */
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: white;
+    margin: 0;
+  }
+
+  header, main, footer {
+    display: none !important;
+  }
+
+  #printArea {
+    display: block !important;
+  }
+
+  .certificate {
+    margin: 0;
+    width: 297mm;
+    height: 210mm;
+    min-width: 297mm;
+    page-break-after: avoid;
+    break-after: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="assets/logo-rosdrive.png" alt="ROSDRIVE">
+    <div>
+      <h1>ROSDRIVE</h1>
+      <small>GENERADOR DE CERTIFICADOS</small>
+    </div>
+  </div>
+  <span>Panel de administración</span>
+</header>
+
+<main>
+  <h2>Generar certificado</h2>
+  <p class="intro">Ingresá los datos del alumno y visualizá el certificado.</p>
+
+  <div class="workspace">
+
+    <section class="panel">
+      <h3>Datos del alumno</h3>
+
+      <form id="certificateForm">
+
+        <div class="field">
+          <label for="nombre">Nombre y apellido</label>
+          <input id="nombre" type="text"
+                 placeholder="Ej. Anahí Barrios" required>
+        </div>
+
+        <div class="field">
+          <label for="dni">DNI</label>
+          <input id="dni" type="text"
+                 inputmode="numeric"
+                 placeholder="Ej. 41198815" required>
+        </div>
+
+        <div class="field">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" required>
+            <option value="">Seleccionar</option>
+            <option>B1</option>
+            <option>A21</option>
+            <option>A22</option>
+            <option>A3</option>
+            <option>B1 + A21</option>
+            <option>B1 + A22</option>
+            <option>B1 + A3</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fecha">Fecha del curso</label>
+          <input id="fecha" type="date" required>
+        </div>
+
+        <button type="button" id="previewBtn">
+          ACTUALIZAR CERTIFICADO
+        </button>
+
+        <button type="button" class="secondary" id="printBtn">
+          IMPRIMIR / GUARDAR PDF
+        </button>
+
+        <p class="note">
+          El PDF se podrá guardar desde la opción
+          "Guardar como PDF" del navegador.
+          La conexión automática con Google Drive
+          la incorporaremos en una próxima etapa.
+        </p>
+
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="preview-title">
+        <h3>Vista previa</h3>
+        <span>A4 · HORIZONTAL</span>
+      </div>
+
+      <div class="certificate-wrap">
+        <div id="printArea">
+          <article class="certificate">
+
+            <div class="cert-header">
+
+              <img class="muni-logo"
+                   src="assets/logo-municipalidad.png"
+                   alt="Municipalidad de Rosario">
+
+              <div class="cert-heading">
+                <h2>Certificado curso teórico en Academia</h2>
+                <p>Licencia Nacional de Conducir</p>
+              </div>
+
+              <img class="rosdrive-logo"
+                   src="assets/logo-rosdrive.png"
+                   alt="ROSDRIVE">
+
+            </div>
+
+            <div class="cert-body">
+              Por medio de la presente se deja constancia que
+              <strong class="student-name">NOMBRE Y APELLIDO</strong>
+              DNI <strong class="student-dni">DNI</strong>
+              ha completado el curso teórico correspondiente a la clase
+              <strong class="student-category">CATEGORÍA</strong>
+              el día <strong class="student-date">FECHA</strong>
+              en la academia <strong>ROSDRIVE, Escuela de Conductores.</strong>
+            </div>
+
+            <div class="signatures">
+
+              <div class="signature">
+                <img src="assets/firma-1.png" alt="Firma titular">
+                <div class="signature-line"></div>
+                <strong>Bruno Sanchez</strong>
+                <p>Titular academia</p>
+                <p>DNI: 37.079.163</p>
+              </div>
+
+              <div class="signature">
+                <img src="assets/firma-2.png" alt="Firma instructor">
+                <div class="signature-line"></div>
+                <strong>Bruno Sanchez</strong>
+                <p>Instructor habilitado</p>
+                <p>DNI: 37.079.163</p>
+              </div>
+
+            </div>
+
+            <div class="cert-footer">
+              El presente certificado deberás registrarlo con tu perfil digital
+              en www.rosario.gob.ar buscando el trámite
+              "Asistencias a curso dictado por academia de conductores",
+              se te solicitará subir este documento e informar el CUIT
+              de la academia que es: <strong>20-37079163-6</strong>
+            </div>
+
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  ROSDRIVE · Tu licencia, nuestro compromiso.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function formatDate(value) {
+  if (!value) return "FECHA";
+
+  const parts = value.split("-");
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function updateCertificate() {
+  const nombre = $("nombre").value.trim();
+  const dni = $("dni").value.trim();
+  const categoria = $("categoria").value;
+  const fecha = $("fecha").value;
+
+  document.querySelector(".student-name").textContent =
+    nombre || "NOMBRE Y APELLIDO";
+
+  document.querySelector(".student-dni").textContent =
+    dni ? dni.replace(/\B(?=(\d{3})+(?!\d))/g, ".") : "DNI";
+
+  document.querySelector(".student-category").textContent =
+    categoria || "CATEGORÍA";
+
+  document.querySelector(".student-date").textContent =
+    formatDate(fecha);
+}
+
+$("previewBtn").addEventListener("click", updateCertificate);
+
+$("certificateForm").addEventListener("input", updateCertificate);
+$("certificateForm").addEventListener("change", updateCertificate);
+
+$("printBtn").addEventListener("click", () => {
+  const form = $("certificateForm");
+
+  if (!form.reportValidity()) return;
+
+  updateCertificate();
+  window.print();
+});
+
+</script>
+
+</body>
+</html>
